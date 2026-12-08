@@ -1,0 +1,46 @@
+name: Refresh public Metro data
+on:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Refresh the entire archive (about one hour)
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17 * * * *'
+    - cron: '47 20 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: metro-data-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Prepare browser
+        run: |
+          python -m venv /tmp/metro-sync
+          /tmp/metro-sync/bin/pip install playwright==1.60.0
+          /tmp/metro-sync/bin/python -m playwright install --with-deps chromium
+      - name: Refresh through normal public access
+        working-directory: web
+        env:
+          FULL_SYNC: ${{ github.event.schedule == '47 20 * * *' || inputs.full == true }}
+        run: |
+          if [ "$FULL_SYNC" = "true" ]; then
+            /tmp/metro-sync/bin/python scripts/sync_source.py --full
+          else
+            /tmp/metro-sync/bin/python scripts/sync_source.py
+          fi
+      - name: Publish sanitized data only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add web/public/data/snapshot.json web/lib/stations.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh privacy-safe Metro records'
+            git push
+          fi

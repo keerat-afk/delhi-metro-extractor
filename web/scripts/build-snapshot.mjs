@@ -1,0 +1,10 @@
+import {sanitize} from '../lib/catalog.js';
+import {writeFileSync} from 'node:fs';
+process.stdin.setEncoding('utf8');
+let input='';for await(const chunk of process.stdin)input+=chunk;
+const raw=JSON.parse(input);const records=raw.rows.map(r=>sanitize(r));
+if(new Set(records.map(r=>r.id)).size!==records.length)throw Error('Repeated source IDs');
+const stations=[...new Set(records.map(r=>r.station))].sort();
+writeFileSync('public/data/snapshot.json',JSON.stringify({schema:1,total:records.length,completeArchive:true,archiveAsOf:raw.asOf,feedAsOf:null,latestSourceCount:records.length,records}));
+writeFileSync('lib/stations.json',JSON.stringify(stations));
+console.log('Safe snapshot:',records.length,'records;',stations.length,'stations');

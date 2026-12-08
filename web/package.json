@@ -1,0 +1,1 @@
+{"name":"metro-reunite","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"vite --host 127.0.0.1","build":"vite build","preview":"vite preview --host 127.0.0.1","test":"node --test tests/*.test.js"},"dependencies":{"lucide":"1.89.0"},"devDependencies":{"vite":"8.4.2"},"engines":{"node":">=22"}}

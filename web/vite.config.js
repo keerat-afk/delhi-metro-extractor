@@ -1,0 +1,2 @@
+import {defineConfig} from 'vite';
+export default defineConfig({plugins:[{name:'local-live-endpoint',configureServer(server){server.middlewares.use('/api/live',async(req,res)=>{const {default:handler}=await import('./api/live.js');req.query=Object.fromEntries(new URL(req.url,'http://localhost').searchParams);res.status=code=>{res.statusCode=code;return res;};res.json=data=>{res.setHeader('Content-Type','application/json');res.end(JSON.stringify(data));return res;};await handler(req,res);});}}]});

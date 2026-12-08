@@ -42,5 +42,6 @@ jobs:
           git add web/public/data/snapshot.json web/lib/stations.json
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh privacy-safe Metro records'
+            git pull --rebase origin main
             git push
           fi

@@ -10,3 +10,5 @@
 .sr-only{left:0;top:0}.workspace{min-width:0}
 @media(pointer:coarse){.detail-button,.page-arrow,.page-number{min-width:40px;min-height:40px}.icon-button{min-width:40px;min-height:40px}.view-toggle .icon-button{min-width:36px;min-height:36px}.nav-item{min-height:46px}.filters select,.search-box input{font-size:16px}.filters>label{min-height:43px}.search-box kbd{display:none}}
 #page-buttons{min-width:0;flex-wrap:wrap;justify-content:center}.pagination>div{min-width:0}
+/* Secondary information remains readable on light surfaces. */
+.metric-caption,.metric-top,.section-heading p,.item-id,.date-cell small,.source-panel dt,.source-panel dd,.source-panel p,.site-footer,.bar-label,.bar-label span:last-child,.insight-panel>p,.palam-panel p,.hero-copy p,.hero-source>span:last-child,.breadcrumb,.city-label,.pagination,.filters select,.micro-label,.eyebrow{color:#65745f}.search-box input::placeholder{color:#65745f}.item-name{color:#344b37}.table-container th{color:#607356}.source-panel .refresh-button,.text-button{color:#4e7040}.nav-label{color:#9bb29e}

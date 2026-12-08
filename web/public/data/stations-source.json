@@ -1,0 +1,9 @@
+{
+  "source": "https://backend.delhimetrorail.com/api/v2/{en,hi}/station_by_line_linepage/{line_code}",
+  "retrieved": "2026-12-08",
+  "lineSource": "https://backend.delhimetrorail.com/api/v2/en/line_list",
+  "stationCount": 255,
+  "unmappedListingLabels": [
+    "समयपुर - बादली डिपो"
+  ]
+}

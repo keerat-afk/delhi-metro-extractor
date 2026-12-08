@@ -11,6 +11,6 @@ export function sanitize(raw,knownStations){
  const type=classify(raw),station=String(raw.station??'').trim();
  const date=String(raw.receiving_date??'');const iso=/^\d{4}-\d{2}-\d{2}/.test(date)?date.slice(0,10):/^\d{2}\/\d{2}\/\d{4}$/.test(date)?date.split('/').reverse().join('-'):'';
  const qty=String(raw.quantity??'');const time=String(raw.receiving_time??'');
- return {id:String(raw.id),...type,station:(!knownStations||knownStations.has(station))?station:'Station not yet verified',date:iso,time:/^\d{2}:\d{2}(?::\d{2})?$/.test(time)?time:'',quantity:/^\d+(?:\.\d+)?$/.test(qty)?qty:'',palam:/palam|पालम/i.test(station)};
+ return {id:String(raw.id),...type,station:(!knownStations||knownStations.has(station))?station:'Station not yet verified',date:iso,time:/^\d{2}:\d{2}(?::\d{2})?$/.test(time)?time:'',quantity:/^\d+(?:\.\d+)?$/.test(qty)?qty:'',colors:['black','white','red','blue','green','yellow','brown','pink','grey','gray','orange','purple','silver','gold'].filter(c=>new RegExp('\\b'+c+'\\b','i').test(String(raw.item_name??'')+' '+String(raw.description??''))).map(c=>c==='gray'?'grey':c).filter((c,i,a)=>a.indexOf(c)===i)};
 }
 export function mergeById(archive,latest){const map=new Map(archive.map(r=>[r.id,r]));latest.forEach(r=>map.set(r.id,r));return [...map.values()];}

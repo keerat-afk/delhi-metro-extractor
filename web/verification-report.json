@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-08",
+  "productionBuild": "passed",
+  "nodeTests": {
+    "passed": 10
+  },
+  "extractorTests": {
+    "passed": 4
+  },
+  "browser": {
+    "desktop": 1440,
+    "mobileWidths": [
+      390,
+      320
+    ],
+    "horizontalOverflow": false,
+    "javascriptErrors": [],
+    "checks": [
+      "English/Hindi station selection",
+      "keyboard selection",
+      "station persistence",
+      "black wallet search",
+      "typo search",
+      "category filtering",
+      "pagination",
+      "inline recovery details",
+      "empty state"
+    ]
+  },
+  "datasetRecords": 26850,
+  "stationIdentities": 254,
+  "historicalDepotLabels": 1,
+  "deployment": "Local implementation; existing Vercel deployment not updated",
+  "latestChange": "Removed receiving-date filters; production build verified"
+}
